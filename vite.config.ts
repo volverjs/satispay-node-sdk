@@ -32,7 +32,7 @@ export default defineConfig({
 				entryFileNames: '[name].js',
 			},
 		},
-		target: 'node22',
+		target: 'node18',
 		minify: false,
 	},
 	resolve: {

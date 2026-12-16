@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.5] - 2026-12-16
+
+### Fixed
+
+- Errors wrapped during key generation, signing or HTTP requests now retain the original failure in `error.cause`. Existing error messages and Node.js 18 support are unchanged.
+
 ## [0.0.4] - 2025-12-03
 
 ### Changed
@@ -85,6 +91,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Example files for all major operations (payments, reports, sessions, webhooks, etc.)
 - Runtime-specific examples for Node.js, Deno, and Bun
 
+[0.0.5]: https://github.com/volverjs/satispay-node-sdk/compare/v0.0.4...v0.0.5
 [0.0.4]: https://github.com/volverjs/satispay-node-sdk/compare/v0.0.3...v0.0.4
 [0.0.3]: https://github.com/volverjs/satispay-node-sdk/compare/v0.0.2...v0.0.3
 [0.0.2]: https://github.com/volverjs/satispay-node-sdk/compare/v0.0.1...v0.0.2
