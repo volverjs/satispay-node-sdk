@@ -11,7 +11,7 @@ Universal (but unofficial) TypeScript SDK for Satispay GBusiness API integration
 ## Features
 
 - **Zero dependencies** - Uses only native standard APIs (fetch, crypto)
-- **Multi-runtime** - Works with Node.js 18+, Deno 1.30+, and Bun 1.0+
+- **Multi-runtime** - Works with Node.js 22.12+, Deno 1.30+, and Bun 1.0+
 - **Lightweight** - Only 268KB bundle size
 - **Type-safe** - Complete TypeScript definitions
 - **Modern** - Fetch API, async/await, ES Modules
@@ -504,6 +504,9 @@ SATISPAY_KEY_ID="your-key-id"
 
 ## Development
 
+Use Node.js 26 LTS (`nvm use`) and pnpm 12. CI tests Node.js 22, 24 and 26 with Vitest 5.
+Only the Node.js 26 job collects coverage and runs staging tests when credentials are available.
+
 ```bash
 # Install dependencies
 pnpm install
@@ -576,7 +579,7 @@ node dist/auth-with-token.js
 
 | Runtime | Minimum Version | Native fetch Support |
 |---------|----------------|---------------------|
-| Node.js | 18.0.0 | Yes |
+| Node.js | 22.12.0 | Yes |
 | Deno | 1.30.0 | Yes |
 | Bun | 1.0.0 | Yes |
 
