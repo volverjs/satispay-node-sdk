@@ -1,5 +1,10 @@
-import { describe, it, expect } from 'vitest'
+import { generateKeyPairSync } from 'crypto'
+import { describe, it, expect, vi } from 'vitest'
 import { RSAServiceCrypto } from '../src/RSAService/RSAServiceCrypto'
+
+// The test setup imports RSAServiceCrypto through Api before the crypto spy exists.
+vi.hoisted(() => vi.resetModules())
+vi.mock('crypto', { spy: true })
 
 describe('RSAServiceCrypto', () => {
 	const rsaService = new RSAServiceCrypto()
@@ -20,6 +25,20 @@ describe('RSAServiceCrypto', () => {
 			expect(keys.privateKey).toContain('END PRIVATE KEY')
 			expect(keys.publicKey).toContain('BEGIN PUBLIC KEY')
 			expect(keys.publicKey).toContain('END PUBLIC KEY')
+		})
+
+		it('preserves the original error when key generation fails', () => {
+			const cause = new Error('Key generation unavailable')
+			vi.mocked(generateKeyPairSync).mockImplementationOnce(() => {
+				throw cause
+			})
+
+			expect(() => rsaService.generateKeys()).toThrow(
+				expect.objectContaining({
+					message: `Failed to generate RSA keys: ${cause.message}`,
+					cause,
+				})
+			)
 		})
 
 		it('should generate different keys each time', () => {
