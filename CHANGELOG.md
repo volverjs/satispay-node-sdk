@@ -91,6 +91,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Example files for all major operations (payments, reports, sessions, webhooks, etc.)
 - Runtime-specific examples for Node.js, Deno, and Bun
 
+[0.0.5]: https://github.com/volverjs/satispay-node-sdk/compare/v0.0.4...v0.0.5
 [0.0.4]: https://github.com/volverjs/satispay-node-sdk/compare/v0.0.3...v0.0.4
 [0.0.3]: https://github.com/volverjs/satispay-node-sdk/compare/v0.0.2...v0.0.3
 [0.0.2]: https://github.com/volverjs/satispay-node-sdk/compare/v0.0.1...v0.0.2
