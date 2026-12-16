@@ -40,7 +40,8 @@ export class RSAServiceCrypto extends RSAService {
       }
     } catch (error) {
       throw new Error(
-        `Failed to generate RSA keys: ${error instanceof Error ? error.message : String(error)}`
+        `Failed to generate RSA keys: ${error instanceof Error ? error.message : String(error)}`,
+        { cause: error }
       )
     }
   }
@@ -57,7 +58,10 @@ export class RSAServiceCrypto extends RSAService {
       sign.end()
       return sign.sign(privateKey)
     } catch (error) {
-      throw new Error(`Signing failed: ${error instanceof Error ? error.message : String(error)}`)
+      throw new Error(
+        `Signing failed: ${error instanceof Error ? error.message : String(error)}`,
+        { cause: error }
+      )
     }
   }
 }

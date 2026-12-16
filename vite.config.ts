@@ -14,8 +14,8 @@ export default defineConfig({
 	build: {
 		lib: {
 			entry: {
-				index: resolve(__dirname, 'src/index.ts'),
-				'bin/satispay-keygen': resolve(__dirname, 'src/bin/satispay-keygen.ts'),
+				index: resolve(import.meta.dirname, 'src/index.ts'),
+				'bin/satispay-keygen': resolve(import.meta.dirname, 'src/bin/satispay-keygen.ts'),
 			},
 			formats: ['es'],
 		},
@@ -37,7 +37,7 @@ export default defineConfig({
 	},
 	resolve: {
 		alias: {
-			'~': resolve(__dirname, 'src'),
+			'~': resolve(import.meta.dirname, 'src'),
 		},
 	},
 })

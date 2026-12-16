@@ -7,49 +7,45 @@ jobs:
     vitest:
         timeout-minutes: 60
         runs-on: ubuntu-latest
+        strategy:
+            fail-fast: false
+            matrix:
+                node-version: [22, 24, 26]
         steps:
-            - uses: actions/checkout@v4
-
-            - uses: actions/setup-node@v4
-              with:
-                  node-version: 20
-
-            - uses: pnpm/action-setup@v4
-
-            - name: Use Node.js ${{ matrix.node-version }}
-              uses: actions/setup-node@v4
+            - uses: actions/checkout@v7
+            - uses: pnpm/action-setup@v6
+            - uses: actions/setup-node@v7
               with:
                   node-version: ${{ matrix.node-version }}
-                  cache: 'pnpm'
+                  cache: pnpm
+            - run: pnpm install --frozen-lockfile
+            - run: pnpm exec tsc --noEmit
+            - run: pnpm build
+            - name: Unit tests
+              if: matrix.node-version != 26
+              run: pnpm test --exclude 'tests/e2e/**'
 
-            - name: Install dependencies
-              run: pnpm install --no-frozen-lockfile
-              
-            - name: Test
-              run: pnpm test
-              env:
-                SATISPAY_PUBLIC_KEY: ${{ secrets.SATISPAY_PUBLIC_KEY }}
-                SATISPAY_PRIVATE_KEY: ${{ secrets.SATISPAY_PRIVATE_KEY }}
-                SATISPAY_KEY_ID: ${{ secrets.SATISPAY_KEY_ID }}
-
-            - name: Test Coverage
+            - name: Test with coverage and staging credentials
+              if: matrix.node-version == 26
               run: pnpm test:coverage
               env:
-                SATISPAY_PUBLIC_KEY: ${{ secrets.SATISPAY_PUBLIC_KEY }}
-                SATISPAY_PRIVATE_KEY: ${{ secrets.SATISPAY_PRIVATE_KEY }}
-                SATISPAY_KEY_ID: ${{ secrets.SATISPAY_KEY_ID }}
+                  SATISPAY_PUBLIC_KEY: ${{ secrets.SATISPAY_PUBLIC_KEY }}
+                  SATISPAY_PRIVATE_KEY: ${{ secrets.SATISPAY_PRIVATE_KEY }}
+                  SATISPAY_KEY_ID: ${{ secrets.SATISPAY_KEY_ID }}
 
             - name: Upload coverage to Codecov
+              if: matrix.node-version == 26
               uses: codecov/codecov-action@v5
               with:
-                token: ${{ secrets.CODECOV_TOKEN }}
-                files: ./coverage/coverage-final.json
-                flags: unittests
-                name: codecov-umbrella
-            
+                  token: ${{ secrets.CODECOV_TOKEN }}
+                  files: ./coverage/coverage-final.json
+                  flags: unittests
+                  name: codecov-umbrella
+
             - name: Upload coverage artifact
-              uses: actions/upload-artifact@v4
+              if: matrix.node-version == 26
+              uses: actions/upload-artifact@v7
               with:
-                name: coverage
-                path: coverage/
-                retention-days: 1
+                  name: coverage
+                  path: coverage/
+                  retention-days: 1

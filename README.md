@@ -504,6 +504,9 @@ SATISPAY_KEY_ID="your-key-id"
 
 ## Development
 
+Use Node.js 26 LTS (`nvm use`) and pnpm 12. CI tests Node.js 22, 24 and 26 with Vitest 5.
+Only the Node.js 26 job collects coverage and runs staging tests when credentials are available.
+
 ```bash
 # Install dependencies
 pnpm install

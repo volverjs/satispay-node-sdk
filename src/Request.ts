@@ -4,7 +4,7 @@ import { RSAServiceFactory } from './RSAService/RSAServiceFactory.js'
 
 /**
  * Request class for making HTTP requests to Satispay API
- * Uses native fetch API - compatible with Node.js 18+, Deno, and Bun
+ * Uses native fetch in Node.js, Deno and Bun.
  */
 export class Request {
   private static userAgentName = 'SatispayGBusinessApiNodeSdk'
@@ -118,8 +118,7 @@ export class Request {
   }
 
   /**
-   * Execute HTTP request using native fetch API
-   * Compatible with Node.js 18+, Deno, and Bun
+   * Execute an HTTP request with native fetch.
    */
   private static async request<T>(options: {
     path: string
@@ -194,7 +193,6 @@ export class Request {
       // Disable SSL verification in staging mode (Node.js only)
       // Note: Deno and Bun don't support this directly via fetch
       if (Api.getEnv() === 'staging' && typeof process !== 'undefined' && process.versions?.node) {
-        // For Node.js 18+ with fetch, we need to use a custom agent
         // This is a workaround for staging/test environments only
         const https = await import('https')
         const agent = new https.Agent({
@@ -238,7 +236,7 @@ export class Request {
       if (error instanceof Error) {
         throw error
       }
-      throw new Error(`Request failed: ${String(error)}`)
+      throw new Error(`Request failed: ${String(error)}`, { cause: error })
     }
   }
 }
